@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOONCOPY — spot the difference between day and night</title>
+<title>MOONCOPY — the same place at noon and after dark: 24 scenes, 240 differences</title>
 <style>
   html, body { margin: 0; padding: 0; background: #10162e; height: 100%; }
   body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
@@ -19,8 +19,14 @@
    dark. Night shifts every colour toward moonlight blue, swaps the sun
    for a crescent, lights the windows and wakes the fireflies, so colour
    memory is useless: only shape, count and position give a difference
-   away. Sixteen scenes, ten authored differences in each, eight ways a
-   prop can change overnight. */
+   away. Twenty-four scenes, ten authored differences in each (240 in
+   all), eight ways a prop can change overnight, six difficulty tiers,
+   an eclipse that steals both panels, a 120-second Dawn Blitz and a
+   combo meter that pays for finding differences back to back. Every
+   scene is dressed with a deterministic scenery layer — bunting,
+   distant silhouettes, path stones, ground texture, foreground
+   foliage — painted identically by day and by night, so the only
+   things that can betray a difference are shape, count and position. */
 const W = 1280, H = 480;
 const LAYOUT = {
   left:  { x: 14,  y: 58, w: 618, h: 356 },
@@ -162,7 +168,63 @@ const SCENES = [
      P('cat',530,310,.9),P('book',220,308,.95),P('owl',350,240,.9),P('lantern',160,318,.85),
      P('flower',320,330,.8),P('bird',460,88,.85),P('kite',180,70,.9),P('rock',60,326,.9),
      P('mushroom',470,326,.8),P('teapot',380,306,.85),P('turtle',280,332,.75),
-     P('balloon',540,80,.9),P('umbrella',500,196,.9),P('snail',410,332,.75),P('book',90,286,.75)] }
+     P('balloon',540,80,.9),P('umbrella',500,196,.9),P('snail',410,332,.75),P('book',90,286,.75)] },
+ { name: 'Aurora Harbor', bg: 'sea', sky: ['#b8e6d8', '#eafff2'], far: '#4e9c8a',
+   ground: '#d8c49a', accent: '#1d7a6a', addAt: [300, 104],
+   items: [P('lighthouse',80,168,1.3),P('boat',220,240,1.15),P('whale',380,262,1.1),
+     P('cat',500,308,.9),P('anchor',150,320,.9),P('lantern',300,318,.85),P('bird',180,90,.9),
+     P('kite',430,76,.95),P('fish',300,282,.85),P('shell',450,330,.8),P('turtle',540,282,.85),
+     P('balloon',90,76,.9),P('crab',240,326,.85),P('rock',560,326,.9),P('flower',380,332,.75),
+     P('owl',520,150,.85),P('bucket',180,286,.8),P('starfish',330,308,.8)] },
+ { name: 'Sakura Shrine', bg: 'hills', sky: ['#ffd9e8', '#fff5f8'], far: '#d98bb0',
+   ground: '#a8c686', accent: '#c94f7a', addAt: [470, 116],
+   items: [P('tree',90,210,1.3),P('tower',250,196,1.2),P('cat',390,308,.9),
+     P('lantern',510,286,.95),P('tree',545,220,1.05,1),P('owl',160,128,.9),P('flower',200,328,.85),
+     P('mushroom',300,322,.85),P('bird',430,88,.85),P('kite',330,70,.9),P('rock',60,324,.9),
+     P('butterfly',470,160,.85),P('turtle',520,330,.8),P('umbrella',350,250,.95),
+     P('snail',250,332,.75),P('balloon',90,80,.85),P('book',440,322,.8),P('flower',560,330,.7)] },
+ { name: 'Desert Oasis', bg: 'dunes', sky: ['#ffcf99', '#fff6e0'], far: '#dd9450',
+   ground: '#f2d49a', accent: '#2e8f86', addAt: [160, 116],
+   items: [P('palm',100,230,1.3),P('tent',260,272,1.15),P('cat',400,310,.9),
+     P('cactus',520,252,1.1),P('palm',560,300,.9,1),P('bird',300,86,.9),P('lantern',180,320,.85),
+     P('flower',450,330,.8),P('kite',470,78,.9),P('turtle',320,330,.85),P('umbrella',360,256,.95),
+     P('owl',90,140,.85),P('mushroom',60,328,.7),P('balloon',200,72,.9),P('shell',500,332,.7),
+     P('teapot',280,300,.85),P('rock',440,300,.9),P('snail',130,332,.75)] },
+ { name: 'Mushroom Grotto', bg: 'forest', sky: ['#c8d8f0', '#eef4ff'], far: '#5a6fa8',
+   ground: '#6a9c7a', accent: '#8f4a9c', addAt: [310, 106],
+   items: [P('mushroom',90,272,1.35),P('tree',230,208,1.2),P('cat',380,308,.9),
+     P('mushroom',510,262,1.15),P('owl',150,140,.95),P('lantern',300,300,.9),P('flower',180,330,.85),
+     P('rock',450,326,.95),P('butterfly',420,120,.85),P('frog',540,326,.85),P('snail',260,332,.8),
+     P('kite',500,72,.85),P('turtle',90,330,.8),P('mushroom',350,240,.8),P('bird',330,84,.8),
+     P('flower',560,300,.75),P('lantern',470,190,.75),P('mushroom',180,262,.75)] },
+ { name: 'Toy Train Town', bg: 'town', sky: ['#bde0f7', '#f2faff'], far: '#7fa8c9',
+   ground: '#c9b896', accent: '#c93b4a', addAt: [300, 110],
+   items: [P('house',90,230,1.2),P('tower',240,190,1.25),P('cat',390,308,.9),
+     P('house',520,238,1.1),P('clock',330,140,.95),P('balloon',160,80,.95),P('owl',460,132,.85),
+     P('flower',180,328,.85),P('lantern',300,312,.85),P('bird',420,84,.85),P('kite',540,70,.9),
+     P('rock',60,326,.9),P('candy',450,300,.85),P('turtle',530,330,.8),P('umbrella',360,220,.95),
+     P('book',250,326,.8),P('snail',410,332,.75),P('lantern',90,300,.75)] },
+ { name: 'Penguin Carnival', bg: 'snow', sky: ['#cfe8f7', '#f6fcff'], far: '#8fb4d2',
+   ground: '#ffffff', accent: '#e2547a', addAt: [300, 104],
+   items: [P('ferris',120,190,1.3),P('penguin',280,296,1.1),P('igloo',430,282,1.15),
+     P('cat',540,310,.85),P('snowman',190,312,1),P('penguin',360,326,.85),P('owl',500,140,.85),
+     P('balloon',300,78,.95),P('kite',440,70,.9),P('lantern',90,322,.85),P('flower',480,332,.7),
+     P('rock',60,330,.85),P('candy',520,250,.85),P('turtle',240,332,.75),P('umbrella',380,220,.9),
+     P('bird',180,88,.8),P('snail',560,332,.7),P('penguin',470,322,.75)] },
+ { name: 'Dragonfruit Market', bg: 'town', sky: ['#ffe0c2', '#fff8ec'], far: '#d98a5a',
+   ground: '#e8c49a', accent: '#c94f8c', addAt: [90, 108],
+   items: [P('tent',110,244,1.25),P('basket',250,300,1.05),P('cat',390,308,.9),
+     P('house',520,232,1.15),P('lantern',180,150,.9),P('candy',320,250,.95),P('owl',450,136,.85),
+     P('flower',200,330,.85),P('teapot',300,326,.85),P('bird',350,88,.85),P('kite',530,74,.9),
+     P('rock',60,326,.9),P('mushroom',460,326,.8),P('turtle',540,330,.8),P('umbrella',420,210,.95),
+     P('balloon',240,78,.9),P('snail',370,332,.75),P('lantern',500,300,.8)] },
+ { name: 'Starfall Meadow', bg: 'hills', sky: ['#d8e6f7', '#f7fbff'], far: '#7a9cc4',
+   ground: '#8fbf7a', accent: '#5a4a9c', addAt: [480, 108],
+   items: [P('tree',90,214,1.25),P('telescope',250,268,1.15),P('cat',390,308,.9),
+     P('planet',520,96,1),P('owl',160,132,.9),P('flower',200,328,.9),P('mushroom',320,322,.85),
+     P('bird',430,140,.85),P('kite',340,72,.9),P('rock',60,326,.9),P('lantern',470,300,.9),
+     P('turtle',540,330,.8),P('butterfly',280,150,.85),P('tent',520,250,.95),P('snail',250,332,.75),
+     P('balloon',110,80,.85),P('flower',440,332,.75),P('rocket',180,96,.85)] }
 ];
 
 /* Ten differences per scene. Targets are spread through the cast and
@@ -472,9 +534,89 @@ function drawProp(c, type, x, y, s, flip, rot, night) {
 function seeded(n) { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v); }
 
+/* Deterministic scenery dressing, identical by day and by night so it
+   can never fake a difference: a bunting string with pennants, a
+   distant silhouette row, a winding path of flat stones, ground
+   texture (tufts, pebbles, tiny flowers, sparkles) and foreground
+   foliage in the bottom corners. Seeded per scene, so each of the 24
+   places is dressed differently and the same way every visit. */
+const PENNANTS = ['#e2547a', '#f2a03c', '#ffd94d', '#6fae4e', '#5b9bd5', '#b388d9'];
+function drawScenery(c, scene, sceneIndex, night) {
+  const seed = sceneIndex * 977 + 13;
+  /* distant silhouettes along the horizon */
+  for (let i = 0; i < 11; i++) {
+    const sx = 18 + i * 56 + seeded(seed + i) * 22;
+    const sh = 34 + seeded(seed + 40 + i) * 44;
+    const tone = night ? 'rgba(38,54,104,0.85)' : 'rgba(90,80,110,0.20)';
+    if (i % 3 === 0) { tri(c, sx - 20, 224, sx + 20, 224, sx, 224 - sh, tone); }
+    else if (i % 3 === 1) { circ(c, sx, 224 - sh * 0.55, sh * 0.42, tone);
+      box(c, sx - 3, 224 - sh * 0.4, 6, sh * 0.4, tone); }
+    else { box(c, sx - 15, 224 - sh * 0.7, 30, sh * 0.7, tone);
+      tri(c, sx - 18, 224 - sh * 0.7, sx + 18, 224 - sh * 0.7, sx, 224 - sh, tone); }
+  }
+  /* bunting: two sagging strings of pennants across the top */
+  for (let s = 0; s < 2; s++) {
+    const y0 = 16 + s * 30, sag = 26 + s * 8;
+    c.beginPath(); c.moveTo(-6, y0);
+    c.quadraticCurveTo(300, y0 + sag * 2, 606, y0 - 4);
+    c.strokeStyle = night ? 'rgba(200,210,255,0.35)' : 'rgba(90,70,50,0.45)';
+    c.lineWidth = 2; c.stroke();
+    for (let i = 0; i < 15; i++) {
+      const t = (i + 0.5) / 15;
+      const px = -6 + t * 612;
+      const py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) +
+        t * t * (y0 - 4);
+      const col = PENNANTS[(i + s * 3 + sceneIndex) % PENNANTS.length];
+      tri(c, px - 9, py, px + 9, py, px, py + 17,
+        night ? col : col);
+      if (night) tri(c, px - 9, py, px + 9, py, px, py + 17,
+        'rgba(20,30,80,0.45)');
+    }
+  }
+  /* winding path of flat stones through the foreground */
+  for (let i = 0; i < 9; i++) {
+    const px = 40 + i * 66 + seeded(seed + 120 + i) * 18;
+    const py = 316 + Math.sin(i * 1.3 + sceneIndex) * 9;
+    ell(c, px, py, 21, 6.5, night ? 'rgba(120,140,200,0.30)' : 'rgba(120,95,70,0.20)');
+    ell(c, px, py - 2, 17, 5, night ? 'rgba(150,170,225,0.25)' : 'rgba(255,250,235,0.35)');
+  }
+  /* ground texture: tufts, pebbles, tiny flowers, sparkles */
+  for (let i = 0; i < 110; i++) {
+    const gx = seeded(seed + 200 + i) * 596 + 2;
+    const gy = 238 + seeded(seed + 400 + i) * 98;
+    const kind = i % 4;
+    if (kind === 0) {
+      seg(c, gx, gy, gx - 3, gy - 8, night ? '#3d5a8a' : '#5d9c4e', 2);
+      seg(c, gx, gy, gx + 3, gy - 9, night ? '#46669c' : '#6fae5c', 2);
+      seg(c, gx, gy, gx, gy - 10, night ? '#3d5a8a' : '#4e8c42', 2);
+    } else if (kind === 1) {
+      ell(c, gx, gy, 4.5, 2.8, night ? 'rgba(160,180,230,0.5)' : 'rgba(110,95,80,0.35)');
+    } else if (kind === 2) {
+      circ(c, gx, gy - 4, 3, PENNANTS[(i + sceneIndex) % PENNANTS.length]);
+      circ(c, gx, gy - 4, 1.3, night ? '#ffe9a8' : '#fff6d8');
+      seg(c, gx, gy, gx, gy - 3, night ? '#3d5a8a' : '#5d9c4e', 1.8);
+    } else {
+      circ(c, gx, gy, 1.7, night ? 'rgba(255,242,160,0.85)' : 'rgba(255,255,255,0.75)');
+    }
+  }
+  /* drifting motes / pollen in the air, same spots both panels */
+  for (let i = 0; i < 34; i++) {
+    const mx = seeded(seed + 700 + i) * 596 + 2;
+    const my = 60 + seeded(seed + 800 + i) * 190;
+    circ(c, mx, my, 1.6, night ? 'rgba(200,220,255,0.55)' : 'rgba(255,255,255,0.55)');
+  }
+  /* foreground foliage framing the bottom corners */
+  const leaf = night ? 'rgba(26,42,84,0.9)' : 'rgba(62,110,66,0.55)';
+  const leaf2 = night ? 'rgba(34,54,104,0.9)' : 'rgba(84,140,84,0.5)';
+  for (let i = 0; i < 7; i++) {
+    circ(c, -8 + i * 13, 344 - seeded(seed + 900 + i) * 16, 17 - i, i % 2 ? leaf : leaf2);
+    circ(c, 608 - i * 13, 344 - seeded(seed + 960 + i) * 16, 17 - i, i % 2 ? leaf2 : leaf);
+  }
+}
+
 /* Paint one panel. Day and night share every layout decision; night
    only re-lights it, which is the whole trick of the game. */
-function drawScene(c, scene, night, diffs, found, hintId, pulse) {
+function drawScene(c, scene, sceneIndex, night, diffs, found, hintId, pulse) {
   const grad = c.createLinearGradient(0, 0, 0, LAYOUT.sceneH);
   if (night) { grad.addColorStop(0, '#16224d'); grad.addColorStop(1, '#2c4478'); }
   else { grad.addColorStop(0, scene.sky[0]); grad.addColorStop(1, scene.sky[1]); }
@@ -529,23 +671,24 @@ function drawScene(c, scene, night, diffs, found, hintId, pulse) {
         else { tri(c, tx, 222, tx + 44, 222, tx + 22, 140, night ? '#22355c' : '#4e7d5a'); } }
     }
   }
+  drawScenery(c, scene, sceneIndex, night);
   /* the cast, with tonight's changes applied on the night panel */
   const byItem = {};
   diffs.forEach(function (d) { if (d.kind !== 'added-after-dark') byItem[d.itemIndex] = d; });
   scene.items.forEach(function (item, idx) {
     const d = byItem[idx];
     if (!night || !d) {
-      drawProp(c, item.type, item.x, item.y, item.s, item.flip, 0, night); return;
+      drawProp(c, item.type, item.x, item.y, item.s * 1.16, item.flip, 0, night); return;
     }
     if (d.kind === 'removed') return;
-    drawProp(c, d.nightType, d.night.x, d.night.y, d.nightScale,
+    drawProp(c, d.nightType, d.night.x, d.night.y, d.nightScale * 1.16,
       d.nightFlip, d.nightRot, night);
     if (d.kind === 'duplicated') {
-      drawProp(c, item.type, item.x, item.y, item.s, item.flip, 0, night); }
+      drawProp(c, item.type, item.x, item.y, item.s * 1.16, item.flip, 0, night); }
   });
   diffs.forEach(function (d) {
     if (night && d.kind === 'added-after-dark') {
-      drawProp(c, d.nightType, d.night.x, d.night.y, d.nightScale, false, 0, night); }
+      drawProp(c, d.nightType, d.night.x, d.night.y, d.nightScale * 1.16, false, 0, night); }
   });
   if (night) {
     box(c, 0, 0, 600, 340, 'rgba(24,38,96,0.20)');
@@ -598,7 +741,7 @@ function activeDiffs() {
   return SCENES[state.sceneIndex].diffs.slice(0, TIERS[state.tierIndex].diffs);
 }
 function startScene(sceneIndex, tierIndex, mode) {
-  state.sceneIndex = ((sceneIndex % 16) + 16) % 16;
+  state.sceneIndex = ((sceneIndex % SCENES.length) + SCENES.length) % SCENES.length;
   if (tierIndex !== undefined) state.tierIndex = tierIndex;
   if (mode) state.mode = mode;
   state.found = new Set(); state.mistakes = 0; state.elapsed = 0;
@@ -737,7 +880,7 @@ function drawPanel(panel, night) {
   roundRect(ctx, panel.x, panel.y, panel.w, panel.h, 12); ctx.clip();
   ctx.translate(panel.x + 9, panel.y + 8);
   ctx.scale((panel.w - 18) / LAYOUT.sceneW, (panel.h - 16) / LAYOUT.sceneH);
-  drawScene(ctx, scene, night, activeDiffs(), state.found,
+  drawScene(ctx, scene, state.sceneIndex, night, activeDiffs(), state.found,
     state.elapsed < state.hintUntil ? state.hintId : -1, state.elapsed);
   ctx.restore();
   if (eclipseNow()) {
@@ -758,12 +901,15 @@ function draw() {
   const total = tier.diffs;
   const left = total - state.found.size;
   box(ctx, 0, 0, W, H, '#10162e');
-  text(ctx, 'MOONCOPY', 16, 26, 27, '#ffd166', 'left', '900');
-  text(ctx, scene.name + '  ·  ' + (state.mode === 'blitz' ? 'Dawn Blitz' : 'Campaign') +
-    '  ·  ' + tier.name, 196, 27, 19, '#e8eeff', 'left', '700');
+  text(ctx, 'MOONCOPY', 16, 22, 27, '#ffd166', 'left', '900');
+  text(ctx, '24 SCENES · 240 DIFFERENCES · 8 WAYS TO CHANGE OVERNIGHT',
+    17, 46, 12.5, '#8fa3d9', 'left', '800');
+  text(ctx, scene.name + ' · ' + tier.name,
+    438, 27, 19, '#e8eeff', 'left', '700');
   const clock = state.mode === 'blitz' ? fmtTime(state.blitzLeft) : fmtTime(state.elapsed);
+  const combo = state.streak >= 2 ? '   COMBO x' + state.streak : '';
   text(ctx, 'Found ' + state.found.size + '/' + total + ' · ' + left + ' left' +
-    '   ⏱ ' + clock + '   ★ ' + state.score,
+    '   ⏱ ' + clock + '   ★ ' + state.score + combo,
     1264, 27, 19, '#a8ffd0', 'right', '800');
   drawPanel(LAYOUT.left, false);
   drawPanel(LAYOUT.right, true);
@@ -772,10 +918,10 @@ function draw() {
     seg(ctx, m.x - 12, m.y - 12, m.x + 12, m.y + 12, '#ff5468', 5);
     seg(ctx, m.x + 12, m.y - 12, m.x - 12, m.y + 12, '#ff5468', 5);
   }
-  /* progress dots for the sixteen-scene campaign */
-  for (let i = 0; i < 16; i++) {
-    const dx = 22 + i * 21;
-    circ(ctx, dx, 438, i === state.sceneIndex ? 7 : 5,
+  /* progress dots for the twenty-four-scene campaign */
+  for (let i = 0; i < SCENES.length; i++) {
+    const dx = 20 + i * 14.5;
+    circ(ctx, dx, 438, i === state.sceneIndex ? 6 : 4.2,
       state.stars[i] ? '#ffd166' : (i === state.sceneIndex ? '#7fd4e8' : '#39477a'));
   }
   let msg = state.message;
@@ -862,25 +1008,26 @@ function frame(now) {
 }
 function applyShot(n) {
   state.frozen = true; state.sound = false;
+  state.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2, 5: 3, 6: 2, 7: 3, 8: 2, 9: 3, 10: 2, 11: 3 };
   if (n === 1) {
-    startScene(0, 2, 'campaign'); state.elapsed = 42; state.score = 330;
+    startScene(13, 2, 'campaign'); state.elapsed = 42; state.score = 330; state.streak = 3;
     [0, 2, 4].forEach(function (i) { state.found.add(activeDiffs()[i].id); });
-    state.message = 'Sunrise Cove at noon and after dark — 4 differences left.';
+    state.message = 'Circus Green at noon and after dark — 4 differences left.';
   } else if (n === 2) {
-    startScene(6, 3, 'campaign'); state.elapsed = 18; state.score = 460;
+    startScene(6, 3, 'campaign'); state.elapsed = 18; state.score = 460; state.streak = 4;
     [0, 1, 3, 5].forEach(function (i) { state.found.add(activeDiffs()[i].id); });
     state.eclipseLabel = 'Expert eclipse countdown:';
     state.message = 'Glass Reef on Expert — the eclipse is coming.';
   } else if (n === 3) {
     startScene(5, 2, 'blitz'); state.elapsed = 33; state.blitzLeft = 87;
-    state.blitzCleared = 1; state.score = 570;
+    state.blitzCleared = 1; state.score = 570; state.streak = 2;
     [1, 3].forEach(function (i) { state.found.add(activeDiffs()[i].id); });
     state.message = 'Dawn Blitz: clear Pumpkin Farm for +15s. Wrong clicks -4s.';
   } else if (n === 4) {
-    startScene(11, 5, 'campaign'); state.elapsed = 61; state.score = 720;
-    state.forceEclipse = true;
+    startScene(21, 5, 'campaign'); state.elapsed = 61; state.score = 720; state.streak = 5;
     [0, 2, 4, 6, 8].forEach(function (i) { state.found.add(activeDiffs()[i].id); });
-    state.message = 'Sky Islands on Midnight, mid-eclipse — silhouettes only.';
+    state.eclipseLabel = 'Midnight tier:';
+    state.message = 'Penguin Carnival on Midnight — 5 differences left, 1 hint.';
   }
 }
 const shotParam = new URLSearchParams(location.search).get('shot');

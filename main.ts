@@ -26,7 +26,7 @@ function stage(): void {
 }
 
 function main(): void {
-  console.log('Packing Mooncopy: 16 scenes, 160 differences, ' +
+  console.log('Packing Mooncopy: 24 scenes, 240 differences, ' +
     'day versus night spot-the-difference.');
   stage();
   const dossier = buildDossier(outputDir, caps);
